@@ -1,0 +1,19 @@
+name: Unzip
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -q BetterEdit-6.1.0-source.zip
+          rsync -a --exclude .github BetterEdit-6/ .
+          rm -rf BetterEdit-6 BetterEdit-6.1.0-source.zip
+          git config user.name "bot"
+          git config user.email "bot@example.com"
+          git add -A
+          git commit -m "Unzip BetterEdit"
+          git push
+          
